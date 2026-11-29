@@ -9,5 +9,5 @@
     "esModuleInterop": true,
     "noEmit": true
   },
-  "include": ["netlify/functions/**/*.ts"]
+  "include": ["Netlify/functions/**/*.ts"]
 }

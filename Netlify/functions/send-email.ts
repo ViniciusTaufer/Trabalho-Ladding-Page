@@ -134,11 +134,15 @@ export const handler: Handler = async (event) => {
             message: "Mensagem enviada com sucesso!",
         }, allowedOrigin);
 
-    } catch (error) {
+        } catch (error) {
         console.error("Erro ao enviar e-mail:", error);
 
+        const errorMessage = error instanceof Error
+            ? error.message
+            : String(error);
+
         return response(500, {
-            error: "Não foi possível enviar sua mensagem. Verifique as configurações do servidor.",
+            error: `Falha no envio: ${errorMessage}`,
         }, allowedOrigin);
     }
 };
